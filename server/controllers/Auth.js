@@ -57,7 +57,7 @@ exports.signup = async (req, res) => {
 
     // Find the most recent OTP for the email
     const response = await OTP.find({ email }).sort({ createdAt: -1 }).limit(1)
-    console.log(response)
+
     if (response.length === 0) {
       // OTP not found for the email
       return res.status(400).json({
@@ -210,29 +210,10 @@ exports.sendotp = async (req, res) => {
       specialChars: false,
     })
 
-    const result = await OTP.findOne({ otp})
-    console.log("Result is Generate OTP Func")
-    console.log("OTP", otp)
-    console.log("Result", result)
-
-    while (result) {
-      otp = otpGenerator.generate(6, {
-        upperCaseAlphabets: false,
-        lowerCaseAlphabets: false,
-        specialChars: false
-      })
-      result = await OTP.findOne({ otp })
-      console.log("i am in result of otpsend controller")
-    }
-    
-    const otpPayload = { email, otp }
-    const otpBody = await OTP.create(otpPayload)
-    console.log("OTP Body", otpBody)
-    // console.log("otpsend controller")
+    await OTP.create({ email, otp })
     res.status(200).json({
       success: true,
       message: `OTP Sent Successfully`,
-      otp,
     })
   } catch (error) {
     console.log(error.message)
