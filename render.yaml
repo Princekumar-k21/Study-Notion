@@ -1,33 +1,17 @@
 services:
-  # Backend API Service
   - type: web
-    name: studynotion-backend
+    name: studynotion-prince
     runtime: node
-    rootDir: server
-    buildCommand: npm install
-    startCommand: node index.js
+    plan: free
+    buildCommand: npm install --legacy-peer-deps && CI=false REACT_APP_RAZORPAY_KEY="$RAZORPAY_KEY" npm run build && npm --prefix server install
+    startCommand: node server/index.js
+    healthCheckPath: /health
     envVars:
-      - key: PORT
-        value: 4000
-      - key: MONGODB_URL
-        sync: false
+      - key: NODE_VERSION
+        value: "22"
       - key: JWT_SECRET
-        sync: false
-      - key: CLOUD_NAME
-        sync: false
-      - key: API_KEY
-        sync: false
-      - key: API_SECRET
+        generateValue: true
+      - key: MONGODB_URL
         sync: false
       - key: FOLDER_NAME
         value: StudyNotion
-      - key: MAIL_HOST
-        value: smtp.gmail.com
-      - key: MAIL_USER
-        sync: false
-      - key: MAIL_PASS
-        sync: false
-      - key: RAZORPAY_KEY
-        sync: false
-      - key: RAZORPAY_SECRET
-        sync: false

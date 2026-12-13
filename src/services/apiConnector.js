@@ -1,12 +1,5 @@
 import axios from "axios";
-
-
-export const axiosInstance = axios.create({
-  baseURL:process.env.REACT_APP_BASE_URL,
-});
-
-console.log(process.env.REACT_APP_BASE_URL);
-// console.log("FULL API URL:", axiosInstance.defaults.baseURL + url)
+export const axiosInstance = axios.create();
 
 export const apiConnector = (method, url, bodyData, headers, params) => {
   return axiosInstance({
